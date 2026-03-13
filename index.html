@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoCam - Live Location Camera</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>GeoCam</h1>
+            <p id="location-status">Requesting location access...</p>
+            <div class="settings-toggle">
+                <button id="toggle-settings" class="icon-btn">⚙️ Settings</button>
+            </div>
+        </header>
+
+        <section id="settings-panel" class="hidden">
+            <div class="settings-group">
+                <label for="webhook-url">Webhook URL</label>
+                <input type="url" id="webhook-url" placeholder="https://your-webhook.site/..." autocomplete="off">
+                <p class="help-text">Images and location data will be sent here.</p>
+            </div>
+        </section>
+
+        <main>
+            <div class="camera-wrapper">
+                <video id="camera-stream" autoplay playsinline></video>
+                <div class="overlay-preview" id="overlay-text">
+                    <span id="coord-display">Lat: --, Lon: --</span>
+                    <span id="time-display">--:--:--</span>
+                </div>
+            </div>
+
+            <canvas id="capture-canvas" style="display: none;"></canvas>
+
+            <div class="controls">
+                <button id="capture-btn" class="primary-btn">
+                    <span class="btn-icon">📸</span> Capture Photo
+                </button>
+            </div>
+
+            <div id="result-container" class="hidden">
+                <h2>Preview</h2>
+                <img id="photo-preview" alt="Captured photo">
+                <div class="result-actions">
+                    <button id="send-webhook-btn" class="primary-btn">Send to Webhook</button>
+                    <button id="download-btn" class="secondary-btn">Download</button>
+                    <button id="retake-btn" class="text-btn">Retake</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
